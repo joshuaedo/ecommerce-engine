@@ -50,6 +50,7 @@ const HomeNavItems = () => {
         target='_blank'
         rel='noreferrer'
         href={github}
+        aria-label='Code on GitHub'
         className={buttonVariants(false)({ variant: 'ghost', size: 'icon' })}
       >
         <Icons.gitHub className='size-5' />
