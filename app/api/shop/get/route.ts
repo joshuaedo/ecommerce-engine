@@ -1,4 +1,8 @@
-import { getShopById, getShopsByCreatorId } from '@/features/shop/lib/queries';
+import {
+  checkShopOwner,
+  getShopById,
+  getShopsByCreatorId,
+} from '@/features/shop/lib/queries';
 import { getLoggedInUserId } from '@/features/user/lib/queries';
 import { z } from 'zod';
 
@@ -14,6 +18,10 @@ export async function GET(req: Request) {
 
     if (!userId) {
       return new Response('Unauthenticated', { status: 401 });
+    }
+
+    if (shopId && !(await checkShopOwner(shopId, userId))) {
+      return new Response('Shop not found', { status: 404 });
     }
 
     if (shopId && !shopSlug) {

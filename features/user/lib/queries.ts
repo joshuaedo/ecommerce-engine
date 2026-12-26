@@ -8,7 +8,10 @@ type getUserOptions = {
 };
 
 const getUser = async ({ username, id, email }: getUserOptions) => {
-  const where = id ? { id } : username ? { username } : email ? { email } : {};
+  const where = id ? { id } : username ? { username } : email ? { email } : null;
+
+  // An empty filter would match the first user in the database
+  if (!where) return null;
 
   const user = await db.user.findFirst({
     where,

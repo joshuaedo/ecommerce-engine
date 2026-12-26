@@ -82,7 +82,7 @@ export const authOptions: NextAuthOptions = {
       const dbUser = await getUserByEmail(token.email);
 
       if (!dbUser) {
-        token.id = user!.id;
+        if (user) token.id = user.id;
         return token;
       }
 

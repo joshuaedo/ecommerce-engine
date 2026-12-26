@@ -1,3 +1,4 @@
+import { checkShopOwner } from '@/features/shop/lib/queries';
 import { updateShop } from '@/features/shop/lib/mutations';
 import { UpdateShopValidator } from '@/features/shop/types/validators';
 import { getLoggedInUserId } from '@/features/user/lib/queries';
@@ -13,6 +14,10 @@ export async function PATCH(req: Request) {
 
     if (!userId) {
       return new Response('Unauthenticated', { status: 401 });
+    }
+
+    if (!(await checkShopOwner(shopUpdate.id, userId))) {
+      return new Response('Unauthorized', { status: 403 });
     }
 
     const updatedShop = await updateShop(shopUpdate);

@@ -9,7 +9,9 @@ export async function GET(req: Request) {
       return new Response('Unauthenticated', { status: 401 });
     }
 
-    return new Response(JSON.stringify(shopUser), { status: 200 });
+    const { password, ...user } = shopUser;
+
+    return new Response(JSON.stringify(user), { status: 200 });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return new Response(error.message, { status: 400 });

@@ -1,3 +1,4 @@
+import { checkCategoryOwner } from '@/features/shop/lib/queries';
 import { deleteCategory } from '@/features/categories/lib/mutations';
 import { DeleteCategoryValidator } from '@/features/categories/types/validators';
 import { getLoggedInUserId } from '@/features/user/lib/queries';
@@ -13,6 +14,10 @@ export async function PATCH(req: Request) {
 
     if (!userId) {
       return new Response('Unauthenticated', { status: 401 });
+    }
+
+    if (!(await checkCategoryOwner(categorySlug.id, userId))) {
+      return new Response('Unauthorized', { status: 403 });
     }
 
     const deletedCategory = await deleteCategory(categorySlug);

@@ -25,7 +25,7 @@ const searchProducts = async ({
   page,
 }: searchProductsOptions): Promise<ExtendedProduct[] | null> => {
   let products: ExtendedProduct | ExtendedProduct[] | null = null;
-  const where: any = {};
+  const where: any = { isArchived: false };
 
   if (keywords) {
     where.OR = [
@@ -41,7 +41,6 @@ const searchProducts = async ({
   const extensions = {
     images: true,
     category: true,
-    creator: true,
   };
 
   if (limit === undefined || limit === null) {
@@ -109,7 +108,6 @@ const getProduct = async ({
   const extensions = {
     images: true,
     category: true,
-    creator: true,
   };
 
   // get a single product

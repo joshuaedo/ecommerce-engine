@@ -1,4 +1,5 @@
 import ShopSettingsForm from '@/features/shop/components/shop-settings-form';
+import { isLoggedInShopOwner } from '@/features/shop/lib/access';
 import { getShopById } from '@/features/shop/lib/queries';
 
 interface SettingsPageProps {
@@ -8,6 +9,8 @@ interface SettingsPageProps {
 }
 
 const SettingsPage = async ({ params }: SettingsPageProps) => {
+  if (!(await isLoggedInShopOwner(params.shopId))) return null;
+
   const shop = await getShopById(params.shopId);
 
   if (!shop) {

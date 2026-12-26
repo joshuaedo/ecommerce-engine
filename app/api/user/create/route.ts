@@ -17,7 +17,7 @@ export async function PATCH(req: Request) {
       return new Response('User with email already exists', { status: 400 });
     }
 
-    const newUser = await createNewUser({
+    const { password: _, ...newUser } = await createNewUser({
       name,
       email,
       password,

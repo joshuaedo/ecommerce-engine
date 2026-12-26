@@ -1,3 +1,4 @@
+import { checkProductOwner } from '@/features/shop/lib/queries';
 import { deleteProduct } from '@/features/products/lib/mutations';
 import { DeleteProductValidator } from '@/features/products/types/validators';
 import { getLoggedInUserId } from '@/features/user/lib/queries';
@@ -13,6 +14,10 @@ export async function PATCH(req: Request) {
 
     if (!userId) {
       return new Response('Unauthenticated', { status: 401 });
+    }
+
+    if (!(await checkProductOwner(productSlug.id, userId))) {
+      return new Response('Unauthorized', { status: 403 });
     }
 
     const deletedProduct = await deleteProduct(productSlug);

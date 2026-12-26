@@ -1,5 +1,6 @@
 import { Orders, EmptyOrders } from '@/features/orders/components/orders';
 import { OrderColumn } from '@/features/orders/components/order-columns';
+import { isLoggedInShopOwner } from '@/features/shop/lib/access';
 import { getOrdersByShopId } from '@/features/orders/lib/queries';
 import { format } from 'date-fns';
 import { formatPrice } from '@/lib/utils';
@@ -11,6 +12,8 @@ interface OrdersPageProps {
 }
 
 const OrdersPage = async ({ params }: OrdersPageProps) => {
+  if (!(await isLoggedInShopOwner(params.shopId))) return null;
+
   const orders = await getOrdersByShopId(params.shopId);
 
   if (!orders) return <EmptyOrders />;

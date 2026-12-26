@@ -7,7 +7,7 @@ export async function PATCH(req: Request) {
   try {
     const body = await req.json();
 
-    const { name, creatorId, description } = CreateShopValidator.parse(body);
+    const { name, description } = CreateShopValidator.parse(body);
 
     const userId = await getLoggedInUserId();
 
@@ -21,7 +21,7 @@ export async function PATCH(req: Request) {
 
     const newShop = await createNewShop({
       name,
-      creatorId,
+      creatorId: userId,
       description,
     });
 

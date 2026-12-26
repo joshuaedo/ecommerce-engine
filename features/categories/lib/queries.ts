@@ -22,13 +22,12 @@ const getCategory = async ({
     images: true,
     products: {
       where: {
-        isArchived: false || undefined,
+        isArchived: false,
       },
       take: productLimit ? parseInt(productLimit) : 200,
       include: {
         images: true,
         category: true,
-        creator: true,
       },
     },
   };
