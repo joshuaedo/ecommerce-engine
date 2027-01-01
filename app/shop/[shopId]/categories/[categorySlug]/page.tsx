@@ -3,15 +3,20 @@ import { getCategoryBySlug } from '@/features/categories/lib/queries';
 import { getLoggedInUserId } from '@/features/user/lib/queries';
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     categorySlug: string;
     shopId: string;
-  };
+  }>;
 }
 
-const CategoryPage = async ({
-  params: { categorySlug, shopId },
-}: CategoryPageProps) => {
+const CategoryPage = async (props: CategoryPageProps) => {
+  const params = await props.params;
+
+  const {
+    categorySlug,
+    shopId
+  } = params;
+
   const userId = await getLoggedInUserId();
   const category = await getCategoryBySlug({ slug: categorySlug });
 

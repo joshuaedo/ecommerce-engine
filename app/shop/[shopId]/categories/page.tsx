@@ -7,12 +7,13 @@ import { getCategoriesByShopId } from '@/features/categories/lib/queries';
 import { format } from 'date-fns';
 
 interface CategoriesPageProps {
-  params: {
+  params: Promise<{
     shopId: string;
-  };
+  }>;
 }
 
-const CategoriesPage = async ({ params }: CategoriesPageProps) => {
+const CategoriesPage = async (props: CategoriesPageProps) => {
+  const params = await props.params;
   const categories = await getCategoriesByShopId({ shopId: params.shopId });
 
   if (!categories) return <EmptyCategories />;

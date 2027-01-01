@@ -8,12 +8,13 @@ import { format } from 'date-fns';
 import { formatPrice } from '@/lib/utils';
 
 interface ProductsPageProps {
-  params: {
+  params: Promise<{
     shopId: string;
-  };
+  }>;
 }
 
-const ProductsPage = async ({ params }: ProductsPageProps) => {
+const ProductsPage = async (props: ProductsPageProps) => {
+  const params = await props.params;
   const products = await getProductsByShopId({ shopId: params.shopId, includeArchived: true });
 
   if (!products) return <EmptyProducts />;

@@ -4,15 +4,20 @@ import { getProductBySlug } from '@/features/products/lib/queries';
 import { getLoggedInUserId } from '@/features/user/lib/queries';
 
 interface ProductPageProps {
-  params: {
+  params: Promise<{
     productSlug: string;
     shopId: string;
-  };
+  }>;
 }
 
-const ProductPage = async ({
-  params: { productSlug, shopId },
-}: ProductPageProps) => {
+const ProductPage = async (props: ProductPageProps) => {
+  const params = await props.params;
+
+  const {
+    productSlug,
+    shopId
+  } = params;
+
   const userId = await getLoggedInUserId();
   const product = await getProductBySlug({ slug: productSlug });
   const productObject = Array.isArray(product) ? product[0] : product;

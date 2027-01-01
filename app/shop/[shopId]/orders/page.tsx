@@ -6,12 +6,13 @@ import { format } from 'date-fns';
 import { formatPrice } from '@/lib/utils';
 
 interface OrdersPageProps {
-  params: {
+  params: Promise<{
     shopId: string;
-  };
+  }>;
 }
 
-const OrdersPage = async ({ params }: OrdersPageProps) => {
+const OrdersPage = async (props: OrdersPageProps) => {
+  const params = await props.params;
   if (!(await isLoggedInShopOwner(params.shopId))) return null;
 
   const orders = await getOrdersByShopId(params.shopId);
